@@ -1,0 +1,153 @@
+-- HAKI SYSTEM DOCUMENTATION
+
+-- 22 HAKI TYPES IMPLEMENTED:
+--
+-- HAOSHOKU (CONQUEROR'S HAKI) - 2 types
+-- 1. Conqueror's Haki (Level S, 50,000 Beli)
+-- 2. Conqueror's Haki: Infusion (Level SS, 100,000 Beli)
+--
+-- KENBUNSHOKU (OBSERVATION HAKI) - 3 types
+-- 3. Observation Haki (Level A, 10,000 Beli)
+-- 4. Observation Haki: Future Sight (Level S, 40,000 Beli)
+-- 5. Observation Haki: Emotion Sense (Level A, 15,000 Beli)
+--
+-- BUSOSHOKU (ARMAMENT HAKI) - 4 types
+-- 6. Armament Haki (Level A, 8,000 Beli)
+-- 7. Armament Haki: Internal Destruction (Level S, 35,000 Beli)
+-- 8. Armament Haki: Advanced Flow (Level S, 30,000 Beli)
+-- 9. Armament Haki: Black Blade (Level SS, 60,000 Beli)
+--
+-- COMBAT APPLICATIONS - 3 types
+-- 10. Haki Enhanced Strike (Level A, 12,000 Beli)
+-- 11. Haki Deflection (Level A, 11,000 Beli)
+-- 12. Conqueror's Domain (Level S, 45,000 Beli)
+--
+-- DEFENSIVE APPLICATIONS - 2 types
+-- 13. Haki Coating (Level A, 9,000 Beli)
+-- 14. Haki Reflection (Level S, 32,000 Beli)
+--
+-- SENSORY APPLICATIONS - 2 types
+-- 15. Life Force Detection (Level A, 13,000 Beli)
+-- 16. Intent Reading (Level A, 14,000 Beli)
+--
+-- SPECIAL ABILITIES - 2 types
+-- 17. Haki Surge (Level S, 25,000 Beli)
+-- 18. Haki Aura (Level A, 20,000 Beli)
+--
+-- ADVANCED TECHNIQUES - 2 types
+-- 19. Combined Haki Flow (Level SS, 75,000 Beli)
+-- 20. Haki Resonance (Level S, 40,000 Beli)
+--
+-- MASTER LEVEL - 2 types
+-- 21. Perfect Haki Mastery (Level SSS, 200,000 Beli)
+-- 22. Ultimate Dominance (Level SSS, 250,000 Beli)
+
+-- CHARACTER-SPECIFIC HAKI:
+-- Each character can only use Haki types that are available to them
+-- Examples:
+-- - Luffy: Can use types 1-12, 17-22 (17 Haki types)
+-- - Zoro: Can use types 1-2, 6-12, 17-18, 20-21 (13 Haki types)
+-- - Shanks: Can use types 1-8, 10-12, 20 (11 Haki types)
+-- - Kaido: Can use types 1-3, 5-8, 10-12, 14, 17-18, 20 (14 Haki types)
+
+-- HAKI USAGE FLOW:
+-- 1. Player selects character during startup
+-- 2. HakiSystem initializes with character-specific Haki list
+-- 3. Player can purchase available Haki with Beli
+-- 4. System checks if character can use the requested Haki
+-- 5. Upon purchase, Haki is learned and stored in GameData/HakiData/Learned
+-- 6. Player can activate learned Haki in combat
+-- 7. Each Haki provides different bonuses:
+--    - Power multiplier (damage increase)
+--    - Defense multiplier (defense increase)
+--    - Range (sensing/detection distance)
+--    - Special effects (reflections, domains, etc.)
+
+-- BOSS REWARD SYSTEM:
+-- Each boss has a randomized loot table with drop chances:
+--
+-- ALVIDA:
+--   - Experience: 500 (100% drop)
+--   - Bounty: 5,000 (100% drop)
+--   - Beli: 2,000 (80% chance)
+--   - Fruit: Random (30% chance)
+--   - Nothing: (20% chance)
+--
+-- BUGGY:
+--   - Experience: 800 (100% drop)
+--   - Bounty: 8,000 (100% drop)
+--   - Beli: 3,000 (70% chance)
+--   - Fruit: Random (40% chance)
+--   - Haki: 1 point (25% chance)
+--   - Nothing: (15% chance)
+--
+-- KURO:
+--   - Experience: 1,000 (100% drop)
+--   - Bounty: 10,000 (100% drop)
+--   - Beli: 4,000 (75% chance)
+--   - Fruit: Random (35% chance)
+--   - Haki: 2 points (30% chance)
+--   - Nothing: (25% chance)
+--
+-- KRIEG:
+--   - Experience: 1,500 (100% drop)
+--   - Bounty: 15,000 (100% drop)
+--   - Beli: 5,000 (80% chance)
+--   - Fruit: Random (45% chance)
+--   - Haki: 3 points (40% chance)
+--   - Weapon: Special weapon (20% chance)
+--   - Nothing: (20% chance)
+--
+-- ARLONG (strongest):
+--   - Experience: 2,000 (100% drop)
+--   - Bounty: 25,000 (100% drop)
+--   - Beli: 8,000 (85% chance)
+--   - Fruit: Random (50% chance)
+--   - Haki: 5 points (50% chance)
+--   - Weapon: Special weapon (35% chance)
+--   - Nothing: (15% chance)
+
+-- HAKI PURCHASE FLOW:
+-- 1. Player calls PurchaseItem remote event
+-- 2. EconomySystem checks if Beli >= cost
+-- 3. EconomySystem calls Haki.CanUseHaki(character, hakiId)
+-- 4. If character cannot use Haki: purchase fails
+-- 5. If character can use: Beli is deducted
+-- 6. Haki is stored in GameData/HakiData/Learned
+-- 7. Player can now use this Haki in combat
+
+-- EXAMPLE USAGE:
+--
+-- -- Check available Haki for Luffy
+-- local availableHaki = Haki.GetCharacterHaki("Monkey D. Luffy")
+-- -- Returns 17 Haki types
+--
+-- -- Try to have Zoro learn Conqueror's Haki (ID 1)
+-- local canUse = Haki.CanUseHaki("Roronoa Zoro", 1) -- Returns true
+--
+-- -- Try to have Nami learn Conqueror's Haki (ID 1)
+-- local canUse = Haki.CanUseHaki("Nami", 1) -- Returns false
+--
+-- -- Purchase Haki
+-- local success, msg = EconomySystem:PurchaseItem(player, "Armament Haki", "Roronoa Zoro")
+-- -- If success: Zoro learned Armament Haki, 8,000 Beli deducted
+-- -- If failed: "Roronoa Zoro cannot learn Armament Haki" (shouldn't happen)
+--
+-- -- Defeat Arlong boss
+-- -- Random roll determines:
+-- --   100%: 2,000 experience, 25,000 bounty
+-- --   85%: 8,000 Beli
+-- --   50%: Random fruit
+-- --   50%: 5 Haki points (can spend on Haki)
+-- --   35%: Special Arlong weapon
+-- --   15%: Nothing (unlucky!)
+
+-- FEATURES:
+-- ✓ 22 unique Haki types
+-- ✓ Character-specific Haki restrictions
+-- ✓ Beli-based purchasing
+-- ✓ Randomized boss rewards
+-- ✓ Haki skill tracking
+-- ✓ Boss-specific loot tables
+-- ✓ Drop chance mechanics
+-- ✓ Haki point rewards from bosses
